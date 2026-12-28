@@ -30,7 +30,7 @@ export function Contact() {
     <section id="contact" className="contact-section" aria-labelledby="contact-title">
       <div className="container">
         <div className="contact-top">
-          <p className="eyebrow mono">04 / Contact</p>
+          <p className="eyebrow mono">05 / Contact</p>
           <span className="contact-star" aria-hidden="true">✳</span>
         </div>
         <h2 id="contact-title" data-reveal>Let’s create<br /><em>something meaningful.</em></h2>

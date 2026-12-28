@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Gamepad2, Lightbulb, MapPin, Plane } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { ProjectGrid } from "@/components/Projects";
+import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
 import { contact } from "@/lib/projects";
@@ -61,7 +62,7 @@ export default function HomePage() {
             </div>
             <div className="about-copy" data-reveal>
               <p className="about-lead">
-                I’m Bisma Javed, a software developer from Lahore, Pakistan. I’m currently working at Nearpeer, where I turn ideas into reality through code.
+                I’m Bisma Javed, a software engineer from Lahore, Pakistan. I’m currently working at Wateen Telecom Limited, where I turn ideas into reality through code.
               </p>
               <p>
                 I fell in love with programming, and along the way I’ve gained valuable knowledge—though there’s always more to explore. My passion lies in developing innovative web technologies and digital products, and I’m always eager to dive into new challenges.
@@ -95,6 +96,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <Experience />
       <Skills />
       <Contact />
     </>

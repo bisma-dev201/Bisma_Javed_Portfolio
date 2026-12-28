@@ -22,7 +22,7 @@ export function Hero() {
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <div className="hero-topline mono">
-        <span><span className="status-dot" /> Software developer</span>
+        <span><span className="status-dot" /> Software engineer</span>
         <span><MapPin size={14} aria-hidden="true" /> Lahore, Pakistan</span>
       </div>
       <div className="hero-grid">
@@ -52,7 +52,7 @@ export function Hero() {
           <div className="art-corner top-left mono" aria-hidden="true">IDEAS → CODE</div>
           <div className="art-corner bottom-right mono" aria-hidden="true">BJ / {shapes[shape].toUpperCase()}</div>
           <div className="sculpture-tilt" aria-hidden="true">
-            <div className="core"><span>bj</span></div>
+            <div className="core" />
             <div className="sculpture">
               {Array.from({ length: 9 }, (_, i) => (
                 <div className="ring" key={i} style={{ "--i": i } as React.CSSProperties} />
@@ -75,7 +75,7 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-bottom">
-        <div className="hero-roles mono"><span>Software Developer</span><i /><span>MERN Stack Developer</span><i /><span>Open Source Contributor</span></div>
+        <div className="hero-roles mono"><span>Software Engineer</span><i /><span>MERN Stack Developer</span><i /><span>Open Source Contributor</span></div>
         <Link href="/#projects" className="scroll-link mono">Scroll to explore <ArrowDown size={16} aria-hidden="true" /></Link>
       </div>
     </section>

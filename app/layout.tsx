@@ -12,11 +12,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Bisma Javed — Software Developer",
+    default: "Bisma Javed — Software Engineer",
     template: "%s | Bisma Javed",
   },
   description:
-    "Bisma Javed is a software developer from Lahore, Pakistan, building web technologies and digital products with React.js, Next.js, and Node.js.",
+    "Bisma Javed is a software engineer from Lahore, Pakistan, building web technologies and digital products with React.js, Next.js, and Node.js.",
   authors: [{ name: "Bisma Javed" }],
   openGraph: {
     title: "Bisma Javed",

@@ -80,7 +80,7 @@ export function Skills() {
       <div className="container">
         <div className="section-heading" data-reveal>
           <div>
-            <p className="eyebrow mono">03 / Skills</p>
+            <p className="eyebrow mono">04 / Skills</p>
             <h2 id="skills-title">My <em>toolkit.</em></h2>
           </div>
           <p>From interface design to backend development, these are the skills behind the products I build.</p>
