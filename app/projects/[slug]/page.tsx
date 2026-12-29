@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Gallery } from "@/components/Gallery";
 import { ProjectVisual } from "@/components/Projects";
+import { Walkthrough } from "@/components/Walkthrough";
 import { contact, getProject, projectImages, projects } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -93,7 +94,9 @@ export default async function ProjectPage({ params }: Props) {
           {project.note ? <p className="case-note">{project.note}</p> : null}
         </div>
       </section>
-      {project.features.length ? (
+      {project.slug === "econtract" ? (
+        <Walkthrough features={project.features} />
+      ) : project.features.length ? (
         <section className="case-features" aria-labelledby="features-title">
           <div className="section-heading" data-reveal>
             <div>
@@ -121,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
       ) : null}
-      <Gallery images={images} />
+      {project.slug === "econtract" ? null : <Gallery images={images} />}
       <nav className="case-pagination" aria-label="More projects">
         <Link href={`/projects/${previous.slug}`}>
           <span className="mono">
