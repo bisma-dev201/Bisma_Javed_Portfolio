@@ -1,4 +1,4 @@
-export type ProjectImage = { src: string; alt: string };
+export type ProjectImage = { src: string; alt: string; tall?: boolean };
 
 export type Feature = {
   title: string;
@@ -350,15 +350,35 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "device-alfalah",
-    title: "Device Alfalah",
-    shortTitle: "Device Alfalah",
-    subtitle: "Selected project",
-    category: "Other projects",
-    summary: "Device Alfalah is part of my portfolio. Get in touch to learn more about this project.",
-    overview: ["Device Alfalah is one of the projects in my portfolio. For more information about the project and my work on it, please contact me by email."],
+    slug: "alfalah",
+    title: "Alfalah Insurance",
+    shortTitle: "Alfalah",
+    subtitle: "Digital insurance platform",
+    category: "Business & operations",
+    summary: "Frontend design for Alfalah Insurance’s digital insurance platform, from the sign-in screen to the admin home.",
+    overview: [
+      "The Alfalah Insurance digital platform opens on a split sign-in screen. The left panel carries the brand, the line “Protection, engineered end to end.”, and short notes on coverage, scalability, and security. The right panel is a simple sign-in form with email, password, and a Continue button.",
+      "After sign-in, the admin home is a white workspace: a left navigation rail, a top bar with the Alfalah mark, overview cards, and recent tables for customers, policies, claims, and endorsements. My work on this project was the frontend design of these screens.",
+    ],
     theme: "red",
-    features: [],
+    cover: img("alfalah-login", "Alfalah Insurance sign-in screen with the brand panel and the sign-in form"),
+    url: "https://web.dev.digital.alfalahinsurance.com/login",
+    urlLabel: "Open Alfalah Insurance",
+    note: "This case study covers the frontend design of the sign-in screen and the admin home. The operations modules behind the home screen are outside this write-up.",
+    features: [
+      {
+        title: "Sign-in screen",
+        description: "The sign-in page splits the screen in two. The dark left side introduces the Digital Insurance Platform with coverage, scalability, and security notes, plus status badges for operations, encryption, role-based access, and the audit trail. The light right side holds the sign-in form, a forgot-password link, and a red Continue button.",
+        points: ["Split brand panel and sign-in form", "Coverage, scalability, and security notes", "Email, password, and Continue"],
+        images: [img("alfalah-login", "Alfalah Insurance sign-in screen with the brand panel and the sign-in form")],
+      },
+      {
+        title: "Admin home",
+        description: "The admin home greets the signed-in user and shows overview cards for customers, policies, endorsements, and claims. Below the cards, recent tables list customers, policies, claims, and endorsements. The left rail groups the main workspace and administration, and the top bar keeps the Alfalah mark, notifications, and the account menu.",
+        points: ["Overview cards for customers, policies, endorsements, and claims", "Recent tables for customers, policies, claims, and endorsements", "Left navigation and a top bar with notifications and the account menu"],
+        images: [{ ...img("alfalah-dashboard", "Alfalah Insurance admin home with overview cards and recent customer, policy, claim, and endorsement tables"), tall: true }],
+      },
+    ],
   },
   {
     slug: "wateen-digital",

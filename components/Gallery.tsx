@@ -30,7 +30,7 @@ export function Gallery({ images }: { images: ProjectImage[] }) {
       </div>
       <div className="gallery-grid">
         {images.map((image, i) => (
-          <button type="button" className="gallery-item" key={image.src} onClick={(e) => open(i, e.currentTarget)} aria-label={`Enlarge image: ${image.alt}`}>
+          <button type="button" className={`gallery-item${image.tall ? " gallery-item-tall" : ""}`} key={image.src} onClick={(e) => open(i, e.currentTarget)} aria-label={`Enlarge image: ${image.alt}`}>
             <Image src={image.src} alt={image.alt} fill sizes="(max-width: 800px) 100vw, 50vw" />
             <span className="gallery-expand"><Expand size={18} aria-hidden="true" /></span>
           </button>

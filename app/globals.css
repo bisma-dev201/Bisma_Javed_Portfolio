@@ -144,6 +144,8 @@ h2 em { color: var(--lime); }
 .browser-bar small { position: absolute; left: 25%; right: 25%; text-align: center; color: #55594e; font: 8px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser-image { position: relative; aspect-ratio: 1.6; }
 .browser-image img { object-fit: cover; object-position: top center; }
+.browser-image-fit { background: #f6f3f2; aspect-ratio: 1024 / 504; }
+.browser-image-fit img { object-fit: contain; object-position: center; }
 .project-link:hover .browser-frame, .project-link:focus-visible .browser-frame { transform: rotate(0) translateY(-3px) scale(1.04); }
 .card-arrow { position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--text); transition: transform .3s, background .3s; }
 .project-link:hover .card-arrow { transform: rotate(45deg); background: var(--text); color: var(--bg); }
@@ -289,6 +291,8 @@ blockquote footer { margin-top: 18px; color: var(--muted); font-size: 13px; }
 .gallery-heading > span { color: var(--muted); }
 .gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .gallery-item { position: relative; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); }
+.gallery-grid:has(.gallery-item-tall) { align-items: start; }
+.gallery-item-tall { aspect-ratio: 746 / 1024; }
 .gallery-item img { object-fit: contain; transition: transform .4s; }
 .gallery-item:hover img { transform: scale(1.035); }
 .gallery-expand { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }

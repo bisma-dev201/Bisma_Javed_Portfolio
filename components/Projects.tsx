@@ -12,7 +12,7 @@ export function ProjectVisual({ project, priority = false, large = false }: { pr
       {project.cover ? (
         <div className="browser-frame">
           <div className="browser-bar" aria-hidden="true"><span /><span /><span /><small>{project.shortTitle}</small></div>
-          <div className="browser-image">
+          <div className={`browser-image${project.slug === "alfalah" ? " browser-image-fit" : ""}`}>
             <Image
               src={project.cover.src}
               alt={project.cover.alt}
