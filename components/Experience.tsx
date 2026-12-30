@@ -1,4 +1,5 @@
-import { education, experience } from "@/lib/projects";
+import { education, experience } from "@/content/profile";
+import { pad } from "@/lib/format";
 
 export function Experience() {
   return (
@@ -18,7 +19,7 @@ export function Experience() {
         <ol className="experience-list">
           {experience.map((item, index) => (
             <li key={`${item.company}-${item.dates}`} data-reveal>
-              <span className="experience-index mono">{String(index + 1).padStart(2, "0")}</span>
+              <span className="experience-index mono">{pad(index + 1)}</span>
               <div>
                 <h3>{item.role}</h3>
                 <p className="experience-company">{item.company}</p>

@@ -112,7 +112,7 @@ h1 { font-size: clamp(76px, 10.5vw, 148px); letter-spacing: -.075em; line-height
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 .section { padding-block: 120px; }
-.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 45px; }
+.section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 45px; }
 .eyebrow { text-transform: uppercase; color: var(--lime); margin-bottom: 20px; }
 h2 { font-size: clamp(44px, 5.6vw, 76px); }
 h2 em { color: var(--lime); }
@@ -144,7 +144,7 @@ h2 em { color: var(--lime); }
 .browser-bar small { position: absolute; left: 25%; right: 25%; text-align: center; color: #55594e; font: 8px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser-image { position: relative; aspect-ratio: 1.6; }
 .browser-image img { object-fit: cover; object-position: top center; }
-.browser-image-fit { background: #f6f3f2; aspect-ratio: 1024 / 504; }
+.browser-image-fit { background: #f6f3f2; }
 .browser-image-fit img { object-fit: contain; object-position: center; }
 .project-link:hover .browser-frame, .project-link:focus-visible .browser-frame { transform: rotate(0) translateY(-3px) scale(1.04); }
 .card-arrow { position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--text); transition: transform .3s, background .3s; }
@@ -273,9 +273,6 @@ blockquote footer { margin-top: 18px; color: var(--muted); font-size: 13px; }
 .feature p, .feature li { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .feature ul { margin-top: 18px; padding-left: 20px; list-style: disc; }
 .feature li::marker { color: var(--lime); }
-.feature-images { display: grid; gap: 10px; margin-top: 18px; }
-.feature-image { position: relative; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #0d1524; }
-.feature-image img { object-fit: contain; }
 .walkthrough { padding: 90px 0 0; }
 .walkthrough-group { margin-top: 42px; }
 .walkthrough-phase { color: var(--lime); text-transform: uppercase; margin-bottom: 16px; }
@@ -284,16 +281,17 @@ blockquote footer { margin-top: 18px; color: var(--muted); font-size: 13px; }
 .walkthrough-copy .feature-number { margin-bottom: 10px; }
 .walkthrough-copy h3 { font-size: 24px; line-height: 1.15; margin-bottom: 8px; }
 .walkthrough-copy p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.walkthrough-copy ul { margin-top: 12px; padding-left: 20px; list-style: disc; }
+.walkthrough-copy li { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.walkthrough-copy li::marker { color: var(--lime); }
 .walkthrough-shot { position: relative; display: block; width: 100%; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; padding: 0; background: #0d1524; }
 .walkthrough-shot img { object-fit: contain; }
 .gallery-section { padding-top: 90px; }
-.gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 35px; }
+.gallery-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 35px; }
 .gallery-heading > span { color: var(--muted); }
 .gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.gallery-item { position: relative; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); }
-.gallery-grid:has(.gallery-item-tall) { align-items: start; }
-.gallery-item-tall { aspect-ratio: 746 / 1024; }
-.gallery-grid-wide .gallery-item { aspect-ratio: 1920 / 1002; }
+.gallery-item { position: relative; aspect-ratio: var(--gallery-ratio, 1.6); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); }
+.gallery-grid-mixed { align-items: start; }
 .gallery-item img { object-fit: contain; transition: transform .4s; }
 .gallery-item:hover img { transform: scale(1.035); }
 .gallery-expand { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }

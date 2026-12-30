@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { FeatureGrid } from "@/components/FeatureGrid";
 import { Gallery } from "@/components/Gallery";
-import { ProjectVisual } from "@/components/Projects";
+import { ProjectVisual } from "@/components/ProjectVisual";
 import { Walkthrough } from "@/components/Walkthrough";
-import { contact, getProject, projectImages, projects } from "@/lib/projects";
+import { site } from "@/content/profile";
+import { pad } from "@/lib/format";
+import { getProject, getProjectPosition, projectImages, projects } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Every project page is built ahead of time, so unknown slugs return 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -20,6 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.shortTitle,
     description: project.summary,
+    openGraph: {
+      title: `${project.shortTitle} | ${site.name}`,
+      description: project.summary,
+      images: [site.ogImage],
+    },
   };
 }
 
@@ -28,13 +39,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const index = projects.findIndex((item) => item.slug === project.slug);
-  const previous = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
-  const images = projectImages(project);
-  const href = project.url ?? `mailto:${contact.email}?subject=${encodeURIComponent(`About ${project.shortTitle}`)}`;
-  const label = project.url ? project.urlLabel : "Ask about this project";
-  const external = Boolean(project.url);
+  const { number, previous, next } = getProjectPosition(project.slug);
 
   return (
     <article className="case-study container">
@@ -43,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       </Link>
       <header className="case-header">
         <p className="eyebrow mono">
-          {String(index + 1).padStart(2, "0")} / {project.category}
+          {pad(number)} / {project.category}
         </p>
         <h1>
           {project.shortTitle}
@@ -68,15 +73,13 @@ export default async function ProjectPage({ params }: Props) {
             <dd>{project.title}</dd>
           </div>
         </dl>
-        <a
-          className="button button-primary"
-          href={href}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          {label}
-          <ArrowUpRight size={18} aria-hidden="true" />
-          {external ? <span className="sr-only">(opens in a new tab)</span> : null}
-        </a>
+        {project.url ? (
+          <a className="button button-primary" href={project.url} target="_blank" rel="noopener noreferrer">
+            {project.urlLabel}
+            <ArrowUpRight size={18} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        ) : null}
       </div>
       <div className="case-cover">
         <ProjectVisual project={project} priority large />
@@ -87,58 +90,37 @@ export default async function ProjectPage({ params }: Props) {
         </h2>
         <div>
           {project.overview.map((paragraph, i) => (
-            <p key={paragraph} className={i === 0 ? "overview-lead" : ""}>
+            <p key={paragraph} className={i === 0 ? "overview-lead" : undefined}>
               {paragraph}
             </p>
           ))}
           {project.note ? <p className="case-note">{project.note}</p> : null}
         </div>
       </section>
-      {project.slug === "econtract" ? (
+      {project.layout === "walkthrough" ? (
         <Walkthrough features={project.features} />
-      ) : project.features.length ? (
-        <section className="case-features" aria-labelledby="features-title">
-          <div className="section-heading" data-reveal>
-            <div>
-              <p className="eyebrow mono">Inside the product</p>
-              <h2 id="features-title">
-                Key <em>features.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="feature-grid">
-            {project.features.map((feature, i) => (
-              <div className="feature" data-reveal key={feature.title}>
-                <span className="feature-number mono">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                {feature.points?.length ? (
-                  <ul>
-                    {feature.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </section>
+      ) : (
+        <>
+          <FeatureGrid features={project.features} />
+          <Gallery images={projectImages(project)} ratio={project.galleryRatio} />
+        </>
+      )}
+      {projects.length > 1 ? (
+        <nav className="case-pagination" aria-label="More projects">
+          <Link href={`/projects/${previous.slug}`}>
+            <span className="mono">
+              <ArrowLeft size={15} aria-hidden="true" /> Previous project
+            </span>
+            <strong>{previous.shortTitle}</strong>
+          </Link>
+          <Link href={`/projects/${next.slug}`}>
+            <span className="mono">
+              Next project <ArrowUpRight size={15} aria-hidden="true" />
+            </span>
+            <strong>{next.shortTitle}</strong>
+          </Link>
+        </nav>
       ) : null}
-      {project.slug === "econtract" ? null : <Gallery images={images} wide={project.slug === "ai-vision" || project.slug === "wateen-assist"} />}
-      <nav className="case-pagination" aria-label="More projects">
-        <Link href={`/projects/${previous.slug}`}>
-          <span className="mono">
-            <ArrowLeft size={15} aria-hidden="true" /> Previous project
-          </span>
-          <strong>{previous.shortTitle}</strong>
-        </Link>
-        <Link href={`/projects/${next.slug}`}>
-          <span className="mono">
-            Next project <ArrowUpRight size={15} aria-hidden="true" />
-          </span>
-          <strong>{next.shortTitle}</strong>
-        </Link>
-      </nav>
     </article>
   );
 }

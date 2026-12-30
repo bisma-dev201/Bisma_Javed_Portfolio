@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { contact } from "@/lib/projects";
+import { contact } from "@/content/profile";
+
+const COPIED = "Email address copied.";
 
 export function Contact() {
   const [status, setStatus] = useState("");
@@ -10,7 +12,7 @@ export function Contact() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(contact.email);
-      setStatus("Email address copied.");
+      setStatus(COPIED);
     } catch {
       setStatus(`Copy the email address manually: ${contact.email}`);
     }
@@ -22,7 +24,9 @@ export function Contact() {
     const name = String(data.get("name") ?? "").trim();
     const subject = String(data.get("subject") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    const body = `${message}\n\n${name}`;
+    const signOff = /(^|\n)\s*((best|kind|warm|with)\s+)?regards[,.!]?$/i.test(message) ? "\n" : "\n\nRegards,\n";
+    // Email links expect CRLF line breaks.
+    const body = `${message}${signOff}${name}`.replace(/\r?\n/g, "\r\n");
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -40,7 +44,7 @@ export function Contact() {
             <div className="email-row">
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
               <button type="button" onClick={copy} aria-label="Copy email address" className="copy-button">
-                {status === "Email address copied." ? <Check size={19} aria-hidden="true" /> : <Copy size={19} aria-hidden="true" />}
+                {status === COPIED ? <Check size={19} aria-hidden="true" /> : <Copy size={19} aria-hidden="true" />}
               </button>
             </div>
             <p className="copy-status" role="status">{status}</p>

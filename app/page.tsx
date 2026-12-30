@@ -5,9 +5,7 @@ import { ProjectGrid } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
-import { contact } from "@/lib/projects";
-
-const stack = ["React.js", "Next.js", "Node.js", "JavaScript", "MongoDB", "Express.js"];
+import { contact, site, stack } from "@/content/profile";
 
 export default function HomePage() {
   return (
@@ -57,7 +55,7 @@ export default function HomePage() {
                 <em>Driven by code.</em>
               </h2>
               <div className="about-location mono">
-                <MapPin size={16} aria-hidden="true" /> Lahore, Pakistan
+                <MapPin size={16} aria-hidden="true" /> {site.location}
               </div>
             </div>
             <div className="about-copy" data-reveal>

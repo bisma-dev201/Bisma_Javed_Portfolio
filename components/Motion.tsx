@@ -43,7 +43,7 @@ export function MotionToggle() {
     document.documentElement.dataset.motion = paused ? "paused" : "running";
   }, [paused]);
   return (
-    <button type="button" className="motion-toggle" onClick={() => setPaused(!paused)} aria-pressed={paused}>
+    <button type="button" className="motion-toggle" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
       {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
       {paused ? "Resume animations" : "Pause animations"}
     </button>

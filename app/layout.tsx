@@ -1,26 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Motion, MotionToggle } from "@/components/Motion";
-import { contact } from "@/lib/projects";
+import { Motion } from "@/components/Motion";
+import { site } from "@/content/profile";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Bisma Javed — Software Engineer",
-    template: "%s | Bisma Javed",
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Bisma Javed is a software engineer from Lahore, Pakistan, building web technologies and digital products with React.js, Next.js, and Node.js.",
-  authors: [{ name: "Bisma Javed" }],
+  description: site.description,
+  authors: [{ name: site.name }],
   openGraph: {
-    title: "Bisma Javed",
-    images: [{ url: "/og.jpg", type: "image/jpeg", width: 1200, height: 630 }],
+    title: site.name,
+    images: [site.ogImage],
   },
   twitter: {
     card: "summary_large_image",
@@ -28,10 +30,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#11130f",
+  themeColor: site.themeColor,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
@@ -42,33 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <footer className="footer">
-          <div className="container footer-inner">
-            <div>
-              <Link className="brand-mark" aria-label="Bisma Javed — home" href="/">
-                bj<span>.</span>
-              </Link>
-              <p>Designed and developed by Bisma Javed.</p>
-            </div>
-            <div className="footer-links">
-              <a href={contact.github} target="_blank" rel="noopener noreferrer">
-                GitHub <ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-              <a href={`mailto:${contact.email}`}>Email</a>
-            </div>
-            <div className="footer-end">
-              <MotionToggle />
-              <a href="#main" className="back-top" aria-label="Back to top">
-                <ArrowUp size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </footer>
+        <Footer />
         <Motion />
       </body>
     </html>

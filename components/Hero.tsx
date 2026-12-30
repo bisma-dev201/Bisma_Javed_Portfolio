@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type PointerEvent } from "react";
+import { useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { site } from "@/content/profile";
 
 const shapes = ["Orbit", "Bloom", "Sphere"];
 
@@ -10,7 +11,7 @@ export function Hero() {
   const [shape, setShape] = useState(0);
 
   function move(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "paused") return;
     const el = event.currentTarget;
     const rect = el.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -23,7 +24,7 @@ export function Hero() {
     <section className="hero container" aria-labelledby="hero-title">
       <div className="hero-topline mono">
         <span><span className="status-dot" /> Software engineer</span>
-        <span><MapPin size={14} aria-hidden="true" /> Lahore, Pakistan</span>
+        <span><MapPin size={14} aria-hidden="true" /> {site.location}</span>
       </div>
       <div className="hero-grid">
         <div className="hero-copy">
@@ -55,7 +56,7 @@ export function Hero() {
             <div className="core" />
             <div className="sculpture">
               {Array.from({ length: 9 }, (_, i) => (
-                <div className="ring" key={i} style={{ "--i": i } as React.CSSProperties} />
+                <div className="ring" key={i} style={{ "--i": i } as CSSProperties} />
               ))}
             </div>
           </div>
@@ -68,7 +69,7 @@ export function Hero() {
             </svg>
             <span>✳</span>
           </div>
-          <button type="button" className="art-control" onClick={() => setShape((shape + 1) % shapes.length)}>
+          <button type="button" className="art-control" onClick={() => setShape((value) => (value + 1) % shapes.length)}>
             <span aria-hidden="true">↻</span> Change shape
             <span className="sr-only" aria-live="polite">, current shape {shapes[shape]}</span>
           </button>

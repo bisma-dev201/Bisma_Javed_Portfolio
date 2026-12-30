@@ -1,74 +1,28 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { Code2, Database, PanelsTopLeft, Wrench } from "lucide-react";
+import { Code2, Database, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
+import { skillGroups, skills, type SkillGroup } from "@/content/skills";
 
-const groups = [
-  {
-    id: "all",
-    label: "All skills",
-    icon: PanelsTopLeft,
-    description: "The technologies and tools I use to design, build, and ship web applications.",
-  },
-  {
-    id: "frontend",
-    label: "Frontend",
-    icon: Code2,
-    description: "Languages, libraries, and frameworks for building interfaces on the web.",
-  },
-  {
-    id: "backend",
-    label: "Backend & data",
-    icon: Database,
-    description: "Server-side development and databases for storing and working with application data.",
-  },
-  {
-    id: "tools",
-    label: "Design & tools",
-    icon: Wrench,
-    description: "Tools for designing interfaces, collaborating, testing APIs, and managing code.",
-  },
-];
-
-type Skill = { name: string; mark: string; group: string };
-
-const skills: Skill[] = [
-  { name: "HTML5", mark: "H5", group: "frontend" },
-  { name: "CSS3", mark: "C3", group: "frontend" },
-  { name: "JavaScript", mark: "JS", group: "frontend" },
-  { name: "React.js", mark: "Re", group: "frontend" },
-  { name: "Next.js", mark: "N", group: "frontend" },
-  { name: "Vue.js", mark: "V", group: "frontend" },
-  { name: "Tailwind CSS", mark: "Tw", group: "frontend" },
-  { name: "Material UI", mark: "Mu", group: "frontend" },
-  { name: "Bootstrap", mark: "B", group: "frontend" },
-  { name: "Redux", mark: "Rx", group: "frontend" },
-  { name: "Node.js", mark: "No", group: "backend" },
-  { name: "Express.js", mark: "Ex", group: "backend" },
-  { name: "MongoDB", mark: "Mg", group: "backend" },
-  { name: "Mongoose", mark: "Ms", group: "backend" },
-  { name: "PostgreSQL", mark: "Pg", group: "backend" },
-  { name: "Figma", mark: "Fg", group: "tools" },
-  { name: "Git", mark: "Gt", group: "tools" },
-  { name: "GitHub", mark: "GH", group: "tools" },
-  { name: "Visual Studio Code", mark: "VS", group: "tools" },
-  { name: "Postman", mark: "Pm", group: "tools" },
-  { name: "Slack", mark: "Sl", group: "tools" },
-  { name: "Vercel", mark: "▲", group: "tools" },
-];
+const icons: Record<SkillGroup | "all", LucideIcon> = {
+  all: PanelsTopLeft,
+  frontend: Code2,
+  backend: Database,
+  tools: Wrench,
+};
 
 export function Skills() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const group = groups[active];
+  const group = skillGroups[active];
   const visible = group.id === "all" ? skills : skills.filter((s) => s.group === group.id);
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
-    if (e.key === "ArrowRight") next = (index + 1) % groups.length;
-    else if (e.key === "ArrowLeft") next = (index - 1 + groups.length) % groups.length;
+    if (e.key === "ArrowRight") next = (index + 1) % skillGroups.length;
+    else if (e.key === "ArrowLeft") next = (index - 1 + skillGroups.length) % skillGroups.length;
     else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = groups.length - 1;
+    else if (e.key === "End") next = skillGroups.length - 1;
     else return;
     e.preventDefault();
     setActive(next);
@@ -86,8 +40,8 @@ export function Skills() {
           <p>From interface design to backend development, these are the skills behind the products I build.</p>
         </div>
         <div className="skill-tabs" role="tablist" aria-label="Skill categories">
-          {groups.map((g, i) => {
-            const Icon = g.icon;
+          {skillGroups.map((g, i) => {
+            const Icon = icons[g.id];
             return (
               <button
                 key={g.id}

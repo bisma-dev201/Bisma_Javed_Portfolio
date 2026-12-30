@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { site } from "@/content/profile";
+import { pad } from "@/lib/format";
 
 const links = [
   { href: "/projects", label: "Projects" },
@@ -11,6 +13,8 @@ const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
 ];
+
+const mobileLinks = [...links, { href: "/#contact", label: "Contact" }];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -44,9 +48,9 @@ export function Header() {
   return (
     <header className="header" ref={header}>
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Bisma Javed — home" onClick={() => setOpen(false)}>
-          <span className="brand-mark">bj<span>.</span></span>
-          <span className="brand-name">Bisma Javed</span>
+        <Link href="/" className="brand" aria-label={`${site.name} — home`} onClick={() => setOpen(false)}>
+          <span className="brand-mark">{site.initials}<span>.</span></span>
+          <span className="brand-name">{site.name}</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -65,15 +69,15 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((value) => !value)}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
       <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-        {[...links, { href: "/#contact", label: "Contact" }].map((link, i) => (
+        {mobileLinks.map((link, i) => (
           <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            <span className="mono">0{i + 1}</span>{link.label}<ArrowUpRight aria-hidden="true" />
+            <span className="mono">{pad(i + 1)}</span>{link.label}<ArrowUpRight aria-hidden="true" />
           </Link>
         ))}
       </nav>
