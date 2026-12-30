@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import type { ProjectImage } from "@/lib/projects";
 
-export function Gallery({ images }: { images: ProjectImage[] }) {
+export function Gallery({ images, wide = false }: { images: ProjectImage[]; wide?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [index, setIndex] = useState(0);
@@ -28,7 +28,7 @@ export function Gallery({ images }: { images: ProjectImage[] }) {
         <h2 id="gallery-title">Project <em>gallery.</em></h2>
         <span className="mono">{String(images.length).padStart(2, "0")} {images.length === 1 ? "image" : "images"}</span>
       </div>
-      <div className="gallery-grid">
+      <div className={`gallery-grid${wide ? " gallery-grid-wide" : ""}`}>
         {images.map((image, i) => (
           <button type="button" className={`gallery-item${image.tall ? " gallery-item-tall" : ""}`} key={image.src} onClick={(e) => open(i, e.currentTarget)} aria-label={`Enlarge image: ${image.alt}`}>
             <Image src={image.src} alt={image.alt} fill sizes="(max-width: 800px) 100vw, 50vw" />
