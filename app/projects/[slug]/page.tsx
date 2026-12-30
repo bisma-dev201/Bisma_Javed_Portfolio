@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
       ) : null}
-      {project.slug === "econtract" ? null : <Gallery images={images} wide={project.slug === "ai-vision"} />}
+      {project.slug === "econtract" ? null : <Gallery images={images} wide={project.slug === "ai-vision" || project.slug === "wateen-assist"} />}
       <nav className="case-pagination" aria-label="More projects">
         <Link href={`/projects/${previous.slug}`}>
           <span className="mono">
